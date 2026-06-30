@@ -1,3 +1,4 @@
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 import '../services/api_service.dart';
@@ -16,6 +17,7 @@ class TaskListScreen extends StatefulWidget {
 }
 
 class _TaskListScreenState extends State<TaskListScreen> {
+  late final getData = ModalRoute.of(context)!.settings.arguments as String;
   final ApiService _apiService = ApiService();
   final StorageService _storageService = StorageService();
 
@@ -118,7 +120,10 @@ class _TaskListScreenState extends State<TaskListScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Công việc'),
+        title: AnimatedTextKit(repeatForever: true, animatedTexts: [
+          TypewriterAnimatedText('Xin chào ${getData.toUpperCase()}',
+              speed: const Duration(milliseconds: 100)),
+        ]),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded,
@@ -214,16 +219,16 @@ class _TaskListScreenState extends State<TaskListScreen> {
 
       case _TaskLoadStatus.success:
         if (_tasks.isEmpty) {
-          return Center(
+          return const Center(
             child: Padding(
-              padding: const EdgeInsets.all(32),
+              padding: EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.inbox_rounded,
+                  Icon(Icons.inbox_rounded,
                       size: 32, color: AppColors.textTertiary),
-                  const SizedBox(height: 16),
-                  const Text(
+                  SizedBox(height: 16),
+                  Text(
                     'Chưa có công việc nào',
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
@@ -231,8 +236,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  const Text(
+                  SizedBox(height: 6),
+                  Text(
                     'Nhấn nút + để thêm công việc mới',
                     style: TextStyle(
                       color: AppColors.textTertiary,
@@ -272,9 +277,9 @@ class _TaskListScreenState extends State<TaskListScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 18),
       alignment: Alignment.centerRight,
       decoration: BoxDecoration(
-        color: AppColors.error.withOpacity(0.16),
+        color: AppColors.error.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.error.withOpacity(0.4)),
+        border: Border.all(color: AppColors.error.withValues(alpha: 0.4)),
       ),
       child: const Icon(
         Icons.delete_outline_rounded,
@@ -299,8 +304,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
         ),
         content: Text(
           '"$title" sẽ bị xoá khỏi danh sách.',
-          style: const TextStyle(
-              color: AppColors.textSecondary, fontSize: 13.5),
+          style:
+              const TextStyle(color: AppColors.textSecondary, fontSize: 13.5),
         ),
         actions: [
           TextButton(
