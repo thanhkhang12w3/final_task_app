@@ -10,14 +10,14 @@ import '../widgets/task_tile.dart';
 enum _TaskLoadStatus { loading, success, error }
 
 class TaskListScreen extends StatefulWidget {
-  const TaskListScreen({super.key});
+  TaskListScreen({super.key, required this.username});
+  String username;
 
   @override
   State<TaskListScreen> createState() => _TaskListScreenState();
 }
 
 class _TaskListScreenState extends State<TaskListScreen> {
-  late final getData = ModalRoute.of(context)!.settings.arguments as String;
   final ApiService _apiService = ApiService();
   final StorageService _storageService = StorageService();
 
@@ -121,18 +121,9 @@ class _TaskListScreenState extends State<TaskListScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: AnimatedTextKit(repeatForever: true, animatedTexts: [
-          TypewriterAnimatedText('Xin chào ${getData.toUpperCase()}',
+          TypewriterAnimatedText('Xin chào ${widget.username.toUpperCase()}',
               speed: const Duration(milliseconds: 100)),
         ]),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh_rounded,
-                color: AppColors.textSecondary, size: 21),
-            onPressed: _initTasks,
-            tooltip: 'Tải lại',
-          ),
-          const SizedBox(width: 8),
-        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(28),
           child: Padding(

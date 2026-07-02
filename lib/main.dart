@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'screens/bottom_navigation_screen.dart';
+import 'screens/edit_profile_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/task_list_screen.dart';
@@ -18,13 +21,24 @@ class MyApp extends StatelessWidget {
       title: 'Task Manager',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
+      // Localization: cần thiết để DatePicker hiện tiếng Việt
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('vi', 'VN'),
+        Locale('en', 'US'),
+      ],
       // Named Routes
       initialRoute: '/login',
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
-        '/tasks': (context) => const TaskListScreen(),
+        '/bottom-nav': (context) => const BottomNavigationScreen(),
         '/add-task': (context) => const AddTaskScreen(),
+        '/edit-profile': (context) => const EditProfileScreen(),
       },
     );
   }

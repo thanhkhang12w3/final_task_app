@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = false);
 
     if (isValid) {
-      Navigator.of(context).pushReplacementNamed('/tasks', arguments: _usernameController.text);
+      Navigator.of(context).pushReplacementNamed('/bottom-nav', arguments: username);
     } else {
       setState(() {
         _errorMessage = 'Sai tên đăng nhập hoặc mật khẩu';

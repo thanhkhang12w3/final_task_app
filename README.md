@@ -61,7 +61,7 @@ lib/
 
 ```bash
 # Clone repository
-git clone https://github.com/thanhkhang12w3/final_task_app.git
+git clone <repository-url>
 cd task_manager_app
 
 # Cài dependencies
