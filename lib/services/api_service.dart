@@ -11,8 +11,7 @@ class ApiService {
     ),
   );
 
-  /// Lấy danh sách công việc gợi ý ban đầu từ /todos
-  /// (chỉ dùng khi local storage chưa có dữ liệu nào)
+
   Future<List<Task>> fetchInitialTasks({int limit = 10}) async {
     try {
       final response = await _dio.get('/todos', queryParameters: {
@@ -27,7 +26,7 @@ class ApiService {
     }
   }
 
-  /// Lấy một câu trích dẫn ngẫu nhiên để tạo động lực
+
   Future<Quote> fetchRandomQuote() async {
     try {
       final response = await _dio.get('/quotes/random');

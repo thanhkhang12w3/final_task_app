@@ -17,12 +17,17 @@ class _QuoteBannerState extends State<QuoteBanner> {
 
   _QuoteStatus _status = _QuoteStatus.loading;
   Quote? _quote;
-  String _errorMessage = '';
+  final String _errorMessage = '';
 
   @override
   void initState() {
     super.initState();
     _loadQuote();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   Future<void> _loadQuote() async {
@@ -34,10 +39,10 @@ class _QuoteBannerState extends State<QuoteBanner> {
         _status = _QuoteStatus.success;
       });
     } catch (e) {
-      setState(() {
-        _errorMessage = e.toString().replaceFirst('Exception: ', '');
-        _status = _QuoteStatus.error;
-      });
+      // setState(() {
+      //   _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      //   _status = _QuoteStatus.error;
+      // });
     }
   }
 
@@ -62,9 +67,9 @@ class _QuoteBannerState extends State<QuoteBanner> {
   Widget _buildContent() {
     switch (_status) {
       case _QuoteStatus.loading:
-        return Row(
-          key: const ValueKey('loading'),
-          children: const [
+        return const Row(
+          key: ValueKey('loading'),
+          children: [
             SizedBox(
               width: 16,
               height: 16,

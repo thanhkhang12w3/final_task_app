@@ -4,7 +4,6 @@ import 'screens/bottom_navigation_screen.dart';
 import 'screens/edit_profile_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
-import 'screens/task_list_screen.dart';
 import 'screens/add_task_screen.dart';
 import 'theme/app_theme.dart';
 

@@ -3,8 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_profile.dart';
 
 class ProfileService {
-  // Mỗi user có key profile riêng biệt: "profile_<username>"
-  // để nhiều tài khoản trên cùng thiết bị không ghi đè lẫn nhau
+
   String _key(String username) => 'profile_$username';
 
   Future<void> saveProfile(UserProfile profile) async {

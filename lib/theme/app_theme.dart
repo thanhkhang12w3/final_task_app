@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Nền tối, phân lớp rõ ràng thay vì đen tuyền
+
   static const background = Color(0xFF121214);
   static const surface = Color(0xFF1C1C1F);
   static const surfaceElevated = Color(0xFF232327);
   static const border = Color(0xFF2E2E33);
 
-  // Accent: vàng đồng nhạt — sang trọng, không chói
   static const accent = Color(0xFFC9A86A);
   static const accentMuted = Color(0xFF8A7550);
 
